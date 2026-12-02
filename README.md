@@ -1,6 +1,6 @@
 # SAE Frontend
 
-A comprehensive enterprise web application built with **Next.js 16 (App Router)**, **TypeScript 5.1+**, and **Tailwind CSS 4.0**. Modern, responsive, and accessible interface integrating robust JWT authentication, complete user management, companies, employees, equipment, specialized tires, polymorphic contacts, and geographic locations. Includes 80+ pages and 200+ components organized by business domain with scalable modular architecture.
+A comprehensive enterprise web application built with **Next.js 16 (App Router)**, **TypeScript 5.x**, and **Tailwind CSS 4.0**. Modern, responsive, and accessible interface integrating JWT authentication, user management, companies, employees, equipment, tires, contacts, and locations.
 
 ## 📋 Table of Contents
 
@@ -18,36 +18,30 @@ A comprehensive enterprise web application built with **Next.js 16 (App Router)*
 - [Authentication](#-authentication)
 - [API Integration](#-api-integration)
 - [Project Structure](#-project-structure)
+- [Documentation](#-documentation)
 - [Contributing](#-contributing)
 - [License](#-license)
 
 ## 🚀 Overview
 
-SAE Frontend is a high-quality, scalable enterprise web application built with Next.js 16 (App Router), TypeScript 5.1+ (strict mode), and Tailwind CSS 4.0, providing a complete and professional interface for the SAE business management system. It integrates secure authentication with NextAuth.js 4.24+, form validation with Zod 4.1+, efficient state management with TanStack Query 5.90+, and a modern, fully accessible UI based on shadcn/ui and Radix UI. Designed for medium and large companies with vehicle fleets and specialized tire management.
+SAE Frontend is a Next.js 16 App Router application using TypeScript 5.x, Tailwind CSS 4, NextAuth.js credentials authentication, Zod forms, and TanStack Query for server data.
 
 ### 📊 Project Statistics
 
 - **Version**: 1.1.0
-- **Author**: Renzo O. Gorosito
 - **License**: MIT
 - **Framework**: Next.js 16.4.3 (App Router)
-- **Language**: TypeScript 5.1+ (strict mode)
-- **UI Framework**: Tailwind CSS 4.0 + shadcn/ui
-- **Pages**: 80+ pages organized by business domain
-- **Components**: 200+ reusable components
-- **Hooks**: 25+ custom hooks
-- **Validations**: 30+ Zod schemas
-- **API Services**: 15+ typed API services
-- **Routes**: 50+ dynamic and nested routes
+- **Language**: TypeScript 5.x (strict mode)
+- **UI Framework**: Tailwind CSS 4 + shadcn/ui
 
 ## ✨ Features
 
 ### 🔐 Enterprise Authentication & Security
 
-- **NextAuth.js Complete**: JWT authentication with multiple providers
-- **Advanced Middleware**: Route protection with Next.js middleware
+- **NextAuth.js**: JWT authentication with the credentials provider
+- **Route Protection**: Protected application routes and role checks in `proxy.ts`
 - **Session Management**: Access/refresh tokens with automatic expiration
-- **Role System**: USER, ADMIN with hierarchical permissions
+- **Role Checks**: Role-aware navigation and protected application routes
 - **Dynamic Navigation**: Menu filtered by user roles
 - **CSRF Protection**: Configured for additional security
 
@@ -65,7 +59,7 @@ SAE Frontend is a high-quality, scalable enterprise web application built with N
 
 ### 🎨 Enterprise Professional UI
 
-- **🎯 Modern & Accessible UI**: shadcn/ui + Radix UI with 100% accessible components (WCAG 2.1 AA)
+- **🎯 Accessible UI**: shadcn/ui and Radix UI components
 - **🌓 Dynamic Enterprise Theme**: Light/dark/professional with next-themes, automatic persistence, and branding
 - **📝 Advanced Forms**: Real-time validation with Zod + React Hook Form + contextual visual feedback
 - **📊 Interactive Enterprise Tables**: TanStack Table with multi-column sorting, advanced filters, intelligent pagination, and export
@@ -80,22 +74,22 @@ SAE Frontend is a high-quality, scalable enterprise web application built with N
 ### 🏗️ Advanced Enterprise Technical Architecture
 
 - **🚀 Next.js 16 App Router**: Modern routing with nested layouts, loading states, and error boundaries
-- **📝 Enterprise TypeScript**: Strong typing across 200+ files with strict mode and noImplicitAny
+- **📝 TypeScript**: Strong typing with strict mode
 - **💾 TanStack Query Enterprise**: Optimized server/client state management with intelligent caching, background refetching, and optimistic updates
-- **🌐 Advanced Axios Interceptors**: HTTP client with automatic JWT token handling, retry logic, and global error handling
-- **🧩 Modular Enterprise Components**: 200+ reusable components, typed, and organized by business domain
+- **🌐 API Client**: Shared native `fetch` client with JWT handling, one token-refresh retry on 401, and request timeouts
+- **🧩 Modular Components**: Reusable UI organized by business domain
 - **🎣 Enterprise Custom Hooks**: Business logic separated, testable, and reusable with advanced composition
 - **✅ Robust Enterprise Validations**: Zod schemas for complete type safety with complex business validations
 - **🏷️ Centralized Constants**: Enums, labels, configurations, and metadata organized by domain
-- **🔄 Hybrid State Management**: TanStack Query for server state + Zustand for complex client state
+- **🔄 State Management**: TanStack Query for server data and React state for local UI state
 - **🛡️ Error Boundaries**: Granular error handling with automatic recovery and structured logging
 - **📊 Business Logic Layer**: Clear separation between UI, business logic, and API services
 
 ## 🏗️ Architecture
 
-### 🏛️ Hexagonal Enterprise Architecture Pattern
+### Modular Application Architecture
 
-The project implements a **modular and scalable hexagonal architecture** following Next.js 16 best practices, with **clear responsibility separation** and **well-defined layers**:
+The project separates route rendering, reusable UI, API access, server-data hooks, and validation into focused areas:
 
 #### **🏗️ Domain-Driven Structure**
 
@@ -103,21 +97,21 @@ The project implements a **modular and scalable hexagonal architecture** followi
 - **🧩 Components by Module**: UI components grouped by business functionality with advanced composition
 - **🔀 Enterprise Concerns Separation**: API, hooks, validations, constants, and business logic in specialized layers
 - **📝 Enterprise Type Safety**: Shared types, centralized enums, and business validations
-- **💾 Hybrid State Management Enterprise**: TanStack Query for optimized server state, Zustand for complex client state
+- **💾 State Management**: TanStack Query for server data and React state for local UI state
 
 #### **🔄 Optimized Enterprise Data Flow**
 
-1. **🔐 Enterprise Authentication**: NextAuth.js handles JWT sessions with advanced middleware and automatic refresh
-2. **📡 Enterprise API Calls**: Axios with interceptors for tokens, retry logic, and global error handling
+1. **🔐 Authentication**: NextAuth.js manages credentials and JWT sessions
+2. **📡 API Calls**: `ApiClient` uses native `fetch`, attaches the session token, and refreshes it after a 401
 3. **💾 Intelligent State Management**: TanStack Query with intelligent cache, background refetching, and optimistic updates
 4. **🔄 Reactive UI Updates**: Custom React hooks with composition for complex business logic
 5. **✅ Enterprise Validations**: Zod schemas with business validations, complete type safety, and contextual feedback
 
 #### **🛡️ Enterprise-Level Security**
 
-- **🚧 Advanced Middleware**: Granular route protection with role-based access and session validation
-- **🔑 Stateless Secure JWT**: Authentication without state with rotating refresh tokens and automatic expiration
-- **👥 Enterprise RBAC**: Role-based access control with hierarchical permissions (USER < MANAGER < ADMIN)
+- **🚧 Route Protection**: `proxy.ts` protects configured routes and applies role checks
+- **🔑 JWT Sessions**: NextAuth JWT sessions with refresh attempts after API 401 responses
+- **👥 Role Checks**: Admin-only application routes are checked in `proxy.ts`; backend authorization remains authoritative
 - **🔍 Dual Input Validation**: Client/server synchronized validations with real-time visual feedback
 - **🛡️ XSS/CSRF Protection**: Automatic sanitization, security headers, and strict input validations
 - **📊 Audit Trail**: Complete logging of critical actions with traceability and accountability
@@ -126,9 +120,9 @@ The project implements a **modular and scalable hexagonal architecture** followi
 
 ### 🚀 Core Enterprise Framework
 
-- **Next.js** 15.5.3 - React framework with App Router and Turbopack
-- **React** 19.2.1 - React with concurrent features
-- **TypeScript** 5.1.3 - Strict static typing across the entire project
+- **Next.js** 16.4.3 - React framework with App Router
+- **React** 19.3.1
+- **TypeScript** 5.x - Strict static typing
 
 ### 🎨 Professional UI & Styling
 
@@ -142,7 +136,7 @@ The project implements a **modular and scalable hexagonal architecture** followi
 ### 📊 Advanced State & Data Management
 
 - **TanStack Query** 5.90.12 - Intelligent server/client state management
-- **Axios** 1.13.2 - HTTP client with interceptors and error handling
+- **Native Fetch** - HTTP transport used by the shared `ApiClient`
 - **@tanstack/react-table** 8.21.3 - Data tables with virtualization and filters
 
 ### 📝 Forms & Validation
@@ -153,7 +147,7 @@ The project implements a **modular and scalable hexagonal architecture** followi
 
 ### 🔐 Enterprise Authentication
 
-- **NextAuth.js** 4.24.13 - Complete authentication with multiple providers
+- **NextAuth.js** 4.24.13 - Credentials provider with JWT sessions
 - **JWT Management**: Access/refresh tokens with automatic renewal
 - **Session Handling**: Session persistence and management
 
@@ -166,20 +160,16 @@ The project implements a **modular and scalable hexagonal architecture** followi
 
 ### 💻 Enterprise Development & Quality
 
-- **ESLint Enterprise**: Advanced linting with personalized rules for consistent and secure code
-- **Prettier Enterprise**: Automatic consistent code formatting with team configuration
-- **Turbopack Optimized**: Ultra-fast bundler for instant HMR development
-- **TypeScript Strict Enterprise**: Strict configuration (noImplicitAny, strictNullChecks) for maximum type safety
-- **Testing Ready**: Jest + React Testing Library configured for unit and integration tests
-- **Code Coverage**: Configured for >80% coverage with detailed reports
-- **CI/CD Ready**: Prepared for continuous integration with GitHub Actions
-- **Storybook**: Documented and isolated testable components
+- **ESLint**: Project linting through `npm run lint`
+- **TypeScript**: Type checking through `npm run typecheck`
+- **OpenAPI Types**: Regenerate API types with `npm run openapi:types`
 
 ## 📋 Prerequisites
 
-- Node.js 18+
-- npm or yarn
-- Docker (optional, for containerized deployment)
+- Node.js 24 (see `.nvmrc`)
+- npm
+- Git
+- SAE backend and its local test database for authenticated features
 
 ## 🚀 Installation
 
@@ -188,8 +178,8 @@ The project implements a **modular and scalable hexagonal architecture** followi
 git clone <repository-url>
 cd sae-frontend
 
-# Install dependencies
-npm install
+# Install dependencies from the lockfile
+npm ci
 ```
 
 ## 🔧 Environment Variables
@@ -206,8 +196,9 @@ API_URL=http://localhost:3305/api
 
 # NextAuth
 NEXTAUTH_URL=http://localhost:3003
-NEXTAUTH_SECRET=your-secure-secret-key-here
-NEXTAUTH_DEBUG=true
+# Generate a unique local secret; do not commit it.
+NEXTAUTH_SECRET=<generated-secret>
+
 
 # Optional: Additional configuration
 # NEXT_PUBLIC_APP_NAME=SAE Frontend
@@ -217,14 +208,14 @@ NEXTAUTH_DEBUG=true
 ### Environment Variables Explanation
 
 - `NEXT_PUBLIC_API_URL`: Public URL for the SAE backend API (used in browser)
-- `API_URL`: Internal API URL for server-side calls (Docker/internal)
+- `API_URL`: Backend URL for server-side calls
 - `NEXTAUTH_URL`: Complete URL where the app is running
-- `NEXTAUTH_SECRET`: Secure secret for JWT token signing (generate a strong random string)
+- `NEXTAUTH_SECRET`: Local secret for NextAuth (generate a random value)
 
 ## 💻 Development
 
 ```bash
-# Start development server with Turbopack
+# Start the frontend development server
 npm run dev
 
 # Server will be available at http://localhost:3003
@@ -233,10 +224,12 @@ npm run dev
 ### Development Scripts
 
 ```bash
-npm run dev          # Development with Turbopack (port 3003)
-npm run build        # Production build with Turbopack
+npm run dev          # Development server (port 3003)
+npm run build        # Production build
 npm run start        # Production server (port 3003)
 npm run lint         # Code linting with ESLint
+npm run typecheck    # TypeScript type check
+npm run openapi:types # Regenerate OpenAPI types
 ```
 
 ## 🏗️ Production Build
@@ -249,131 +242,64 @@ npm run build
 npm run start
 ```
 
-The production build is optimized with:
-
-- Code splitting and lazy loading
-- Image optimization
-- CSS minification
-- JavaScript minification
-- Service worker for caching (if configured)
+Next.js produces the production bundle with the configured project build.
 
 ## 🐳 Docker
 
-### Build and Run with Docker
-
-```bash
-# Build the Docker image
-docker build -t sae-frontend .
-
-# Run the container
-docker run -p 3003:3003 \
-  -e NEXT_PUBLIC_API_URL=http://your-backend-url \
-  -e API_URL=http://your-backend-url/api \
-  -e NEXTAUTH_URL=http://your-frontend-url \
-  -e NEXTAUTH_SECRET=your-secret \
-  sae-frontend
-```
-
-### Docker Compose (with backend)
-
-```yaml
-version: "3.8"
-services:
-  sae-frontend:
-    build: .
-    ports:
-      - "3003:3003"
-    environment:
-      - NEXT_PUBLIC_API_URL=http://sae-backend:3305
-      - API_URL=http://sae-backend:3305/api
-      - NEXTAUTH_URL=http://localhost:3003
-      - NEXTAUTH_SECRET=your-secret
-    depends_on:
-      - sae-backend
-
-  sae-backend:
-    # Backend configuration...
-```
+The repository includes a `Dockerfile` for container packaging. It is not part
+of local development: run the frontend and backend with their npm scripts and
+use the existing local test database. Production container deployment is not
+documented here until a deployment target is selected.
 
 ## 🔗 Backend Integration
 
-This frontend integrates with the SAE Backend (NestJS application) through RESTful APIs. The backend provides:
-
-- **Authentication**: JWT token generation and validation
-- **Database**: MySQL with Prisma ORM
-- **Business Logic**: Complete CRUD operations for all entities
-- **File Upload**: Document and image management
-- **Reports**: Excel/PDF generation
-- **Audit Trail**: Complete logging and history
-
-### API Endpoints Structure
-
-```
-POST   /auth/login           # User authentication
-POST   /auth/refresh         # Token refresh
-GET    /users                # User management
-GET    /companies            # Company CRUD
-GET    /employees            # Employee management
-GET    /equipment            # Equipment CRUD
-GET    /tires                # Tire lifecycle management
-POST   /reports/generate     # Report generation
-```
+The frontend connects to the SAE NestJS API using `API_URL` for server-side
+requests and `NEXT_PUBLIC_API_URL` in the browser. Domain services under
+`lib/api/` define backend paths and response types.
 
 ## 🔐 Authentication
 
 ### NextAuth.js Configuration
 
-The application uses NextAuth.js with credentials provider for secure authentication:
+The application uses NextAuth.js 4 with the credentials provider:
 
 - **JWT Strategy**: Stateless authentication with access/refresh tokens
-- **Automatic Refresh**: Tokens are automatically refreshed before expiration
+- **Automatic Refresh**: `ApiClient` attempts token refresh after a 401 response
 - **Session Management**: Secure session handling with persistence
-- **Role-based Access**: USER and ADMIN roles with hierarchical permissions
+- **Route Checks**: `proxy.ts` protects configured routes; backend permissions are authoritative
 
 ### Authentication Flow
 
 1. User submits credentials on login page
 2. NextAuth calls backend `/auth/login` endpoint
-3. JWT tokens are stored in secure httpOnly cookies
-4. Middleware validates tokens on protected routes
-5. Automatic token refresh when needed
+3. Tokens are held in the NextAuth JWT session
+4. `proxy.ts` checks configured protected routes
+5. `ApiClient` attempts a refresh after a 401 response
 
 ## 📡 API Integration
 
 ### ApiClient Architecture
 
-The application uses a centralized `ApiClient` class with advanced features:
+The application uses `ApiClient`, a wrapper around native `fetch`:
 
 ```typescript
 // Example API call
-const tires = await ApiClient.get<Tire[]>("/tires", {
-  params: { page: 1, limit: 10 },
-});
+import { CompaniesService } from "@/lib/api/companies/companies.service";
+
+const companies = await CompaniesService.getAll({ page: 1, limit: 10 });
 ```
 
 ### Key Features
 
-- **Automatic Token Handling**: JWT tokens automatically added to requests
-- **Token Refresh**: Seamless refresh of expired tokens
-- **Error Handling**: Global error handling with user-friendly messages
-- **Retry Logic**: Automatic retry for failed requests
-- **Timeout Management**: Configurable request timeouts
-- **File Upload Support**: FormData handling for file uploads
+- Adds the NextAuth access token when available
+- Attempts one refresh and request retry after a 401
+- Uses a 10-second request timeout
+- Supports JSON and `FormData` requests
 
 ### Custom Hooks Pattern
 
-Business logic is separated into custom hooks:
-
-```typescript
-// Example custom hook
-export function useTires(params?: TireQueryParams) {
-  return useQuery({
-    queryKey: ["tires", params],
-    queryFn: () => tireService.getTires(params),
-    staleTime: 5 * 60 * 1000, // 5 minutes
-  });
-}
-```
+Services can expose TanStack Query hooks through `createApiHooks`; see
+`lib/api/companies/companies.service.ts` and `lib/hooks/createApiHooks.ts`.
 
 ## 📁 Project Structure
 
@@ -406,13 +332,14 @@ sae-frontend/
 ├── lib/                               # Business logic & utilities
 │   ├── api/                           # API services
 │   │   ├── apiClient.ts               # HTTP client
-│   │   ├── auth.ts                    # Auth configuration
-│   │   └── tires/                     # Tire services
+│   │   ├── auth.ts                    # NextAuth configuration
+│   │   ├── server-files/              # Upload and download services
+│   │   └── reports/                   # Report downloads
 │   ├── hooks/                         # Custom React hooks
 │   ├── types/                         # TypeScript definitions
 │   ├── validations/                   # Zod schemas
 │   └── utils/                         # Utility functions
-├── middleware.ts                      # Next.js middleware
+├── proxy.ts                           # Protected route checks
 ├── next.config.ts                     # Next.js configuration
 ├── tailwind.config.js                 # Tailwind CSS config
 ├── components.json                    # shadcn/ui config
@@ -420,7 +347,17 @@ sae-frontend/
 └── package.json                       # Dependencies & scripts
 ```
 
+## 📚 Documentation
+
+- [Documentation index](./docs/README.md)
+- [Getting started](./docs/getting-started.md)
+- [Architecture](./docs/architecture.md)
+- [API integration](./docs/api-integration.md)
+
 ## 🤝 Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the repository contribution
+workflow.
 
 ### Development Workflow
 
@@ -436,7 +373,7 @@ sae-frontend/
 
 - **TypeScript**: Strict mode enabled, no `any` types
 - **ESLint**: Follow all linting rules (configured for enterprise standards)
-- **Prettier**: Automatic code formatting with team configuration
+- **Formatting**: Follow the formatting already used in the touched files
 - **Components**: PascalCase, `.tsx` extension
 - **Hooks**: camelCase, `use` prefix
 - **Utilities**: camelCase, `.ts` extension
@@ -474,7 +411,7 @@ Scopes:
 
 - Include a clear description of changes
 - Reference related issues with `Fixes #issue-number`
-- Ensure all tests pass
+- Run `npm run lint` and `npm run typecheck`; this frontend currently has no test script
 - Update documentation if needed
 - Follow the established code patterns
 - Keep PRs focused on a single feature/fix
@@ -487,4 +424,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Developed by**: Renzo O. Gorosito
 **Version**: 1.1.0
-**Last Updated**: December 2025
+**Last Reviewed**: 2026-12-02

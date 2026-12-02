@@ -23,8 +23,8 @@ We are committed to providing a welcoming and inclusive environment for all cont
 
 ### Prerequisites
 
-- Node.js 18+ (recommended: 22.x)
-- npm 8+ or yarn
+- Node.js 24 (see `.nvmrc`)
+- npm
 - Git
 
 ### Setup
@@ -37,7 +37,7 @@ We are committed to providing a welcoming and inclusive environment for all cont
    ```
 3. **Install dependencies:**
    ```bash
-   npm install
+   npm ci
    ```
 4. **Create a feature branch:**
    ```bash
@@ -46,10 +46,14 @@ We are committed to providing a welcoming and inclusive environment for all cont
 5. **Configure environment:**
    ```bash
    cp .env.example .env.local
-   # Edit .env.local with your configuration
+   # Set the local API URLs and generate NEXTAUTH_SECRET.
    ```
 
 ### Development Environment
+
+Use the local backend and test database; do not start Docker for local
+development. See [docs/getting-started.md](./docs/getting-started.md) for the
+environment setup.
 
 ```bash
 # Start development server
@@ -59,7 +63,7 @@ npm run dev
 npm run lint
 
 # Run type checking
-npm run type-check
+npm run typecheck
 ```
 
 ## 🔄 Development Workflow
@@ -73,9 +77,9 @@ git checkout -b feature/your-feature-name
 ### 2. Make Changes
 
 - Follow the established code patterns
-- Write tests for new functionality
+- Add focused tests when a test runner is configured for the frontend
 - Update documentation if needed
-- Ensure all existing tests pass
+- Run the available lint, type-check, and build scripts
 
 ### 3. Test Your Changes
 
@@ -84,10 +88,10 @@ git checkout -b feature/your-feature-name
 npm run lint
 
 # Run type checking
-npm run type-check
+npm run typecheck
 
-# Run tests (when implemented)
-npm test
+# Build the frontend
+npm run build
 ```
 
 ### 4. Commit Changes
@@ -108,7 +112,7 @@ git push origin feature/your-feature-name
 
 ### TypeScript
 
-- **Strict mode enabled**: No `any` types allowed
+- **Strict mode enabled**: Prefer specific types; avoid `any` when a precise type is available
 - **Complete typing**: All functions, components, and variables must be typed
 - **Interface naming**: Use PascalCase for interfaces and types
 - **Type exports**: Export all public types
@@ -125,12 +129,12 @@ interface User {
 interface user {
   /* ... */
 }
-const data: any = {}; // Not allowed
+const data: unknown = {}; // Narrow the type before using the value
 ```
 
 ### React Components
 
-- **File naming**: PascalCase with `.tsx` extension
+- **File naming**: Follow the existing kebab-case convention
 - **Component naming**: PascalCase
 - **Props typing**: Always type props with interfaces
 - **Hooks usage**: Use custom hooks for business logic
@@ -155,7 +159,7 @@ function userCard(props) {
 ### Custom Hooks
 
 - **Naming**: Use `use` prefix
-- **File naming**: camelCase with `.ts` extension
+- **File naming**: Follow the existing kebab-case convention
 - **Business logic separation**: Keep UI logic separate from business logic
 
 ```typescript
@@ -175,7 +179,7 @@ export function getUsers() {
 
 ### Utilities and Helpers
 
-- **File naming**: camelCase with `.ts` extension
+- **File naming**: Follow the existing kebab-case convention
 - **Pure functions**: Prefer pure functions when possible
 - **Error handling**: Always handle errors appropriately
 - **Type safety**: Ensure all utility functions are properly typed
@@ -321,41 +325,9 @@ Brief description of changes made
 
 ## 🧪 Testing
 
-### When to Write Tests
-
-- New features
-- Complex business logic
-- Utility functions
-- API integrations
-- Component interactions
-
-### Test Structure
-
-```typescript
-// Example test file
-describe("UserCard", () => {
-  it("should render user information correctly", () => {
-    // Test implementation
-  });
-
-  it("should call onEdit when edit button is clicked", () => {
-    // Test implementation
-  });
-});
-```
-
-### Test Commands
-
-```bash
-# Run all tests
-npm test
-
-# Run tests in watch mode
-npm run test:watch
-
-# Run tests with coverage
-npm run test:coverage
-```
+The frontend currently has no configured test runner or test script. Until one
+is added, validate changes with `npm run lint`, `npm run typecheck`, and
+`npm run build`. Add tests when an appropriate test framework is introduced.
 
 ## 📚 Documentation
 
