@@ -10,6 +10,7 @@ import {
   Wrench,
   CircleDot,
   FileText,
+  Wallet,
 } from "lucide-react";
 
 export const mainMenu = [
@@ -25,5 +26,11 @@ export const mainMenu = [
   { title: "Neumáticos", href: routes.tires.root, icon: CircleDot },
   { title: "Reportes", href: routes.reports.root, icon: FileText },
   { title: "Empresas", href: routes.companies.root, icon: Building2 },
+  {
+    title: "Tesorería",
+    href: routes.treasury.root,
+    icon: Wallet,
+    roles: ["ADMIN", "USER"],
+  },
   { title: "Configuración", href: routes.settings.root, icon: Settings },
 ];

@@ -53,6 +53,12 @@ SAE Frontend is a Next.js 16 App Router application using TypeScript 5.x, Tailwi
   Administrators can register a termination from the employee profile with a
   reason and effective date, preserving the employee file and showing the event
   in its history.
+- **💵 Treasury**: The authenticated `/treasury` workspace supports cash boxes,
+  balances, income/expense movements, company/employee payments, transfers,
+  advances, and employee expense renditions. ADMIN manages financial approvals;
+  USER can operate assigned boxes and submit renditions. Cash movement receipts
+  for income, expense, and adjustment entries are downloadable as internal PDFs
+  from the movement history; transfer receipts are outside this phase.
 - **📞 Contacts**: Polymorphic system for companies and people (email, phone, WhatsApp, etc.)
 - **👤 People & Families**: Physical person management with family relationships
 - **📍 Locations**: Complete geographic system (countries, provinces, cities, addresses)
@@ -321,6 +327,7 @@ sae-frontend/
 │   │   ├── categories/                # Employee categories
 │   │   └── vacations/                 # Vacation management
 │   ├── equipments/                    # Equipment management
+│   ├── treasury/                      # Cash management workspace
 │   ├── login/                         # Authentication page
 │   ├── settings/                      # System settings
 │   └── tires/                         # Tire management
@@ -330,16 +337,20 @@ sae-frontend/
 ├── components/                        # React components
 │   ├── ui/                            # shadcn/ui primitives
 │   ├── layouts/                       # Layout components
+│   ├── treasury/                      # Cash, payment, and rendition panels
 │   ├── forms/                         # Reusable forms
 │   └── data-table.tsx                 # Generic data table
 ├── lib/                               # Business logic & utilities
 │   ├── api/                           # API services
 │   │   ├── apiClient.ts               # HTTP client
 │   │   ├── auth.ts                    # NextAuth configuration
+│   │   ├── treasury/                  # Treasury API service
 │   │   ├── server-files/              # Upload and download services
 │   │   └── reports/                   # Report downloads
 │   ├── hooks/                         # Custom React hooks
+│   │   └── useTreasury.ts              # Treasury queries and mutations
 │   ├── types/                         # TypeScript definitions
+│   │   └── domain/treasury.ts          # Treasury domain types
 │   ├── validations/                   # Zod schemas
 │   └── utils/                         # Utility functions
 ├── proxy.ts                           # Protected route checks
@@ -356,6 +367,7 @@ sae-frontend/
 - [Getting started](./docs/getting-started.md)
 - [Architecture](./docs/architecture.md)
 - [API integration](./docs/api-integration.md)
+- [Treasury implementation plan](../PLAN-TESORERIA-CAJAS.md)
 
 ## 🤝 Contributing
 

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { X, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { mainMenu } from "@/lib/navigation";
+import { useSession } from "next-auth/react";
 
 interface MobileSidebarProps {
   isOpen: boolean;
@@ -15,6 +16,10 @@ interface MobileSidebarProps {
 
 export function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
   const pathname = usePathname();
+  const { data: session } = useSession();
+  const visibleItems = mainMenu.filter(
+    (item) => !item.roles || item.roles.includes(session?.user?.role ?? ""),
+  );
 
   return (
     <>
@@ -48,7 +53,7 @@ export function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           </Button>
         </div>
         <nav className="space-y-2">
-          {mainMenu.map((item) => {
+          {visibleItems.map((item) => {
             const isActive = pathname === item.href;
             return (
               <Link

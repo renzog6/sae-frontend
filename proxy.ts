@@ -11,6 +11,7 @@ const protectedRoutes = [
   "/tires",
   "/settings",
   "/users",
+  "/treasury",
 ];
 
 // 🔧 Rutas que requieren rol admin
