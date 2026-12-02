@@ -31,6 +31,7 @@ import {
 } from "@/lib/types/domain/history";
 import {
   employeeIncidentTypeLabels,
+  employeeTerminationReasonLabels,
   historyTypeLabels,
   severityLevelLabels,
 } from "@/lib/constants";
@@ -276,6 +277,7 @@ export default function EmployeeHistoryPage() {
                       );
                     } else {
                       const log = item as HistoryLog & { itemType: "log" };
+                      const termination = log.employeeTermination;
                       return (
                         <TableRow
                           key={`log-${log.id}`}
@@ -283,19 +285,38 @@ export default function EmployeeHistoryPage() {
                         >
                           <TableCell>{formatDate(log.eventDate)}</TableCell>
                           <TableCell>
-                            <Badge variant="outline">Evento</Badge>
+                            <Badge variant={termination ? "secondary" : "outline"}>
+                              {termination ? "Baja laboral" : "Evento"}
+                            </Badge>
                           </TableCell>
                           <TableCell>
                             <div className="flex items-center gap-2">
                               {getSeverityIcon(log.severity)}
-                              {historyTypeLabels[log.type]}
+                              {termination
+                                ? employeeTerminationReasonLabels[termination.reason]
+                                : historyTypeLabels[log.type]}
                             </div>
                           </TableCell>
-                          <TableCell>{log.title}</TableCell>
+                          <TableCell>
+                            {termination ? "Baja laboral registrada" : log.title}
+                          </TableCell>
                           <TableCell>
                             <div className="text-sm text-muted-foreground">
-                              {log.description && (
-                                <div className="mb-1">{log.description}</div>
+                              {termination && (
+                                <div className="mb-1">
+                                  Último día laboral:{" "}
+                                  {formatDate(termination.effectiveDate)}
+                                </div>
+                              )}
+                              {(termination?.notes || log.description) && (
+                                <div className="mb-1">
+                                  {termination?.notes ?? log.description}
+                                </div>
+                              )}
+                              {termination?.recordedBy?.name && (
+                                <div className="mb-1">
+                                  Registrado por: {termination.recordedBy.name}
+                                </div>
                               )}
                               <Badge
                                 variant={getSeverityBadgeVariant(log.severity)}

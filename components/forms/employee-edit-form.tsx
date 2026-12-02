@@ -28,6 +28,7 @@ import {
   Gender,
   MaritalStatus,
 } from "@/lib/types/domain/employee";
+import { employeeStatusLabels } from "@/lib/constants";
 import {
   employeeToUpdateForm,
   updateEmployeeSchema,
@@ -398,7 +399,14 @@ export function EmployeeEditForm({
                       <FormLabel>Estado</FormLabel>
                       <FormControl>
                         <select className={selectClass} value={field.value ?? EmployeeStatus.ACTIVE} onChange={(e) => field.onChange(e.target.value as EmployeeStatus)}>
-                          {Object.values(EmployeeStatus).map((s) => (<option key={s} value={s}>{s}</option>))}
+                          {(field.value === EmployeeStatus.TERMINATED
+                            ? [EmployeeStatus.TERMINATED]
+                            : [EmployeeStatus.ACTIVE, EmployeeStatus.SUSPENDED]
+                          ).map((status) => (
+                            <option key={status} value={status}>
+                              {employeeStatusLabels[status]}
+                            </option>
+                          ))}
                         </select>
                       </FormControl>
                       <FormMessage />

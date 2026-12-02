@@ -10,6 +10,7 @@ import {
   EmployeeCategoriesService,
   EmployeePositionsService,
 } from "@/lib/api/employees";
+import type { CreateEmployeeTerminationDto } from "@/lib/types/domain/history";
 
 // ==== EMPLOYEES ====
 const employeesHooks = createApiHooks(EmployeesService, "employees", {
@@ -61,6 +62,24 @@ export function useUpdateEmployeeApplication() {
     onSuccess: (_, { id }) => {
       queryClient.invalidateQueries({ queryKey: ["employees"] });
       queryClient.invalidateQueries({ queryKey: ["employee", id] });
+    },
+  });
+}
+
+export function useTerminateEmployee() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      id,
+      dto,
+    }: {
+      id: number;
+      dto: CreateEmployeeTerminationDto;
+    }) => EmployeesService.terminate(id, dto),
+    onSuccess: (_, { id }) => {
+      invalidateEmployeeRelatedQueries(queryClient, id);
+      queryClient.invalidateQueries({ queryKey: ["history", id] });
     },
   });
 }

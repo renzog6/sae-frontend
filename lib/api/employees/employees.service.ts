@@ -5,6 +5,10 @@ import {
   CreateEmployeeDto,
   UpdateEmployeeDto,
 } from "@/lib/types/domain/employee";
+import type {
+  CreateEmployeeTerminationDto,
+  EmployeeTermination,
+} from "@/lib/types/domain/history";
 import { createApiHooks } from "@/lib/hooks/createApiHooks";
 import { ApiErrorHandler } from "@/lib/utils/api-error-handler";
 import { ApiClient } from "@/lib/api/apiClient";
@@ -20,6 +24,17 @@ class EmployeesServiceClass extends BaseApiService<
   UpdateEmployeeDto
 > {
   protected basePath = "/employees";
+
+  terminate(
+    id: number,
+    dto: CreateEmployeeTerminationDto
+  ): Promise<
+    ApiResponse<{ employee: Employee; termination: EmployeeTermination }>
+  > {
+    return ApiClient.post<
+      ApiResponse<{ employee: Employee; termination: EmployeeTermination }>
+    >(`${this.basePath}/${id}/termination`, dto);
+  }
 }
 
 export const EmployeesService = new EmployeesServiceClass();

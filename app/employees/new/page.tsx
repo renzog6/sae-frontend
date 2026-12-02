@@ -31,7 +31,6 @@ export default function EmployeeNewPage() {
           employeeCode: data.dni || "00000",
           information: "",
           hireDate: data.hireDate || new Date().toISOString(),
-          endDate: undefined,
           categoryId: data.categoryId!,
           positionId: data.positionId!,
           status: EmployeeStatus.ACTIVE,

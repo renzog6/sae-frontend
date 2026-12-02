@@ -3,6 +3,7 @@
 // Import enums from shared location
 import {
   EmployeeIncidentType,
+  EmployeeTerminationReason,
   HistoryType,
   SeverityLevel,
 } from "../shared/enums";
@@ -10,9 +11,21 @@ import {
 // Re-export enums for backward compatibility
 export {
   EmployeeIncidentType,
+  EmployeeTerminationReason,
   HistoryType,
   SeverityLevel,
 } from "../shared/enums";
+
+export interface EmployeeTermination {
+  id: number;
+  employeeId: number;
+  reason: EmployeeTerminationReason;
+  effectiveDate: string;
+  notes?: string | null;
+  recordedByUserId?: number | null;
+  recordedBy?: { id: number; name: string } | null;
+  createdAt: string;
+}
 
 export interface EmployeeIncident {
   id: number;
@@ -47,6 +60,7 @@ export interface HistoryLog {
   equipmentId?: number;
   personId?: number;
   metadata?: string;
+  employeeTermination?: EmployeeTermination | null;
   employee?: {
     id: number;
     person?: {
@@ -67,6 +81,12 @@ export interface HistoryLog {
     firstName: string;
     lastName: string;
   };
+}
+
+export interface CreateEmployeeTerminationDto {
+  reason: EmployeeTerminationReason;
+  effectiveDate: string;
+  notes?: string;
 }
 
 export interface CreateEmployeeIncidentDto {

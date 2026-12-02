@@ -559,26 +559,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/employees/{employeeId}/history": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get employee history
-         * @description Retrieves the complete history for a specific employee including incidents and logs.
-         */
-        get: operations["HistoryLogController_getEmployeeHistory"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/employees": {
         parameters: {
             query?: never;
@@ -591,6 +571,23 @@ export interface paths {
         put?: never;
         /** Create a new employee */
         post: operations["EmployeesController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employees/{id}/termination": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Register an employee termination */
+        post: operations["EmployeesController_terminate"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3912,11 +3909,20 @@ export interface components {
              */
             status: "ACTIVE" | "SUSPENDED" | "TERMINATED";
             hireDate: string;
-            endDate?: string;
             companyId?: number;
             categoryId: number;
             positionId: number;
             personId: number;
+        };
+        CreateEmployeeTerminationDto: {
+            /** @enum {string} */
+            reason: "RESIGNATION" | "DISMISSAL" | "RETIREMENT" | "END_OF_CONTRACT" | "OTHER";
+            /**
+             * @description Effective last day of employment, in YYYY-MM-DD format
+             * @example 2026-12-01
+             */
+            effectiveDate: string;
+            notes?: string;
         };
         UpdateEmployeeDto: {
             /** @description Número de legajo interno de la empresa */
@@ -3928,7 +3934,6 @@ export interface components {
              */
             status: "ACTIVE" | "SUSPENDED" | "TERMINATED";
             hireDate?: string;
-            endDate?: string;
             companyId?: number;
             categoryId?: number;
             positionId?: number;
@@ -6678,55 +6683,6 @@ export interface operations {
             };
         };
     };
-    HistoryLogController_getEmployeeHistory: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Unique identifier of the employee */
-                employeeId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Employee history retrieved successfully */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        incidents?: {
-                            id?: number;
-                            type?: string;
-                            description?: string;
-                            /** Format: date-time */
-                            startDate?: string;
-                            /** Format: date-time */
-                            endDate?: string;
-                        }[];
-                        logs?: {
-                            id?: number;
-                            title?: string;
-                            description?: string;
-                            type?: string;
-                            severity?: string;
-                            /** Format: date-time */
-                            eventDate?: string;
-                        }[];
-                    };
-                };
-            };
-            /** @description Employee not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     EmployeesController_findAll: {
         parameters: {
             query?: {
@@ -6775,6 +6731,51 @@ export interface operations {
         responses: {
             /** @description Employee created successfully */
             201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    EmployeesController_terminate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateEmployeeTerminationDto"];
+            };
+        };
+        responses: {
+            /** @description Employee termination recorded */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Termination data is invalid */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Employee not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Employee is already terminated */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

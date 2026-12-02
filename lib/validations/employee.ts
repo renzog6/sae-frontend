@@ -19,11 +19,6 @@ export const createEmployeeSchema = z.object({
     .transform((v) => v ?? undefined),
   status: z.nativeEnum(EmployeeStatus).optional(),
   hireDate: z.string().min(1, "Fecha de ingreso requerida"), // ISO string
-  endDate: z
-    .string()
-    .optional()
-    .nullable()
-    .transform((v) => v ?? undefined),
   companyId: z
     .number()
     .int()
@@ -50,7 +45,6 @@ export const createEmployeeDefaultValues: Partial<CreateEmployeeFormData> = {
   information: "",
   status: EmployeeStatus.ACTIVE,
   hireDate: new Date().toISOString(),
-  endDate: undefined,
   companyId: undefined,
   categoryId: undefined,
   positionId: undefined,
@@ -63,7 +57,6 @@ export function employeeToUpdateForm(emp: Employee): UpdateEmployeeFormData {
     information: emp.information ?? undefined,
     status: emp.status,
     hireDate: emp.hireDate,
-    endDate: emp.endDate ?? undefined,
     companyId: emp.companyId ?? undefined,
     categoryId: emp.categoryId,
     positionId: emp.positionId,

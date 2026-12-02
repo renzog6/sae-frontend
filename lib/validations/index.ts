@@ -15,6 +15,7 @@ export * from "./contact";
 // Employees
 export * from "./employee";
 export * from "./employee-incident";
+export * from "./employee-termination";
 export * from "./employee-vacation";
 
 // Equipment

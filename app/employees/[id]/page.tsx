@@ -1,8 +1,11 @@
 ﻿// filepath: sae-frontend/app/employees/[id]/page.tsx
 "use client";
 
+import { useState } from "react";
 import { useParams } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { useEmployees } from "@/lib/hooks/useEmployees";
+import { EmployeeTerminationDialog } from "@/components/employees/employee-termination-dialog";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -18,6 +21,7 @@ import {
   Mail,
   Smartphone,
   Info,
+  UserMinus,
 } from "lucide-react";
 import { Address } from "@/lib/types/shared/location";
 import {
@@ -34,6 +38,8 @@ import { cn } from "@/lib/utils";
 export default function EmployeePage() {
   const params = useParams();
   const id = Number(params.id);
+  const [terminationDialogOpen, setTerminationDialogOpen] = useState(false);
+  const { data: session } = useSession();
 
   const { data: employee, isLoading } = useEmployees().useGetById(id);
 
@@ -140,6 +146,17 @@ export default function EmployeePage() {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          {session?.user?.role === "ADMIN" &&
+            status !== "TERMINATED" && (
+              <Button
+                variant="destructive"
+                className="shadow-sm"
+                onClick={() => setTerminationDialogOpen(true)}
+              >
+                <UserMinus className="w-4 h-4 mr-2" />
+                Registrar baja
+              </Button>
+            )}
           <Button
             asChild
             variant="outline"
@@ -355,6 +372,14 @@ export default function EmployeePage() {
           </motion.div>
         </div>
       </div>
+
+      <EmployeeTerminationDialog
+        open={terminationDialogOpen}
+        onOpenChange={setTerminationDialogOpen}
+        employeeId={employee.id}
+        employeeName={`${person?.firstName ?? ""} ${person?.lastName ?? ""}`.trim()}
+        hireDate={hireDate}
+      />
     </motion.div>
   );
 }

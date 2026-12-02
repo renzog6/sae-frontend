@@ -149,7 +149,6 @@ export interface CreateEmployeeDto {
   information?: string;
   status?: EmployeeStatus;
   hireDate: string;
-  endDate?: string;
   companyId?: number;
   categoryId: number;
   positionId: number;

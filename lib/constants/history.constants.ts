@@ -20,6 +20,7 @@ export const historyTypeLabels: Record<HistoryType, string> = {
   [HistoryType.EMPLOYEE_WARNING]: "Llamado de atención",
   [HistoryType.EMPLOYEE_ACHIEVEMENT]: "Logro/reconocimiento",
   [HistoryType.EMPLOYEE_HIRE]: "Contratación de empleado",
+  [HistoryType.EMPLOYEE_TERMINATION]: "Baja laboral",
   [HistoryType.VACATION_ASSIGNED]: "Vacaciones asignadas",
   [HistoryType.VACATION_TAKEN]: "Vacaciones tomadas",
   [HistoryType.COMPANY_REMINDER]: "Recordatorio empresa",
