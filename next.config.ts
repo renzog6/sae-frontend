@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+module.exports = {
+  allowedDevOrigins: ["192.168.88.91"],
+};
+
 const nextConfig: NextConfig = {
   /* config options here */
   async headers() {
