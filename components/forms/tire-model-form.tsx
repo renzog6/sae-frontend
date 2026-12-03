@@ -20,7 +20,6 @@ import {
   type CreateTireModelFormData,
 } from "@/lib/validations/tire";
 import { useBrands } from "@/lib/hooks/useCatalogs";
-import { Brand } from "@/lib/types/shared/catalogs";
 import { useTireSizes } from "@/lib/hooks/useTires";
 
 interface TireModelFormProps {
@@ -40,17 +39,11 @@ export function TireModelForm({
   onCancel,
   error,
 }: TireModelFormProps) {
-  const { data: brandsResponse } = useBrands().useGetAll();
-  const brands = brandsResponse?.data || [];
-  const { useGetAll } = useTireSizes();
-  const { data: sizesResponse } = useGetAll({
-    page: 1,
-    limit: 100,
-  });
-
-  const sizes = Array.isArray(sizesResponse)
-    ? sizesResponse
-    : (sizesResponse as any)?.data ?? [];
+  const { data: brandsResponse } = useBrands().useGetAllNoLimit();
+  const brands = brandsResponse?.data ?? [];
+  const { useGetAllNoLimit } = useTireSizes();
+  const { data: sizesResponse } = useGetAllNoLimit();
+  const sizes = sizesResponse?.data ?? [];
 
   const form = useForm<CreateTireModelFormData>({
     resolver: zodResolver(createTireModelSchema),
@@ -89,12 +82,10 @@ export function TireModelForm({
                 <FormLabel>Marca *</FormLabel>
                 <FormControl>
                   <Combobox
-                    options={
-                      brands?.map((brand: Brand) => ({
-                        value: brand.id.toString(),
-                        label: brand.name,
-                      })) || []
-                    }
+                    options={brands.map((brand) => ({
+                      value: brand.id.toString(),
+                      label: brand.name,
+                    }))}
                     value={field.value?.toString()}
                     onValueChange={(value) =>
                       field.onChange(value ? Number(value) : undefined)
@@ -117,12 +108,10 @@ export function TireModelForm({
                 <FormLabel>Medida *</FormLabel>
                 <FormControl>
                   <Combobox
-                    options={
-                      sizes?.map((size: any) => ({
-                        value: size.id.toString(),
-                        label: size.mainCode,
-                      })) || []
-                    }
+                    options={sizes.map((size) => ({
+                      value: size.id.toString(),
+                      label: size.mainCode,
+                    }))}
                     value={field.value?.toString()}
                     onValueChange={(value) =>
                       field.onChange(value ? Number(value) : undefined)
